@@ -1,4 +1,4 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -6,18 +6,18 @@
     outline: none;
 }
 
-body{
+body {
     background-color: #8a51fc;
 }
 
-.logo{
+.logo {
     width: 300px;
     height: 300px;
     display: block;
     margin: 10px auto;
 }
 
-main{
+main {
 
     width: 375px;
     background-color: #f4f4f4;
@@ -26,13 +26,14 @@ main{
     padding: 44px 24px 23px;
 }
 
-label{
+label {
     color: #777777;
     font-weight: 400;
     font-size: 14px;
 }
 
-select, input{
+select,
+input {
     width: 100%;
     height: 48px;
     background: #FFFFFF;
@@ -47,7 +48,7 @@ select, input{
     cursor: pointer;
 }
 
-button{
+button {
     width: 100%;
     height: 48px;
     background-color: #772FD3;
@@ -59,15 +60,15 @@ button{
     cursor: pointer;
 }
 
-button:hover{
+button:hover {
     opacity: 0.8;
 }
 
-button:active{
+button:active {
     opacity: 0.6;
 }
 
-section{
+section {
     border: 1px solid #772FD3;
     border-radius: 12px;
     margin-top: 36px;
@@ -77,29 +78,71 @@ section{
     align-items: center;
 }
 
-.arrow-img{
+.arrow-img {
     margin: 15px 0;
 }
 
-.currency-box{
+.currency-box {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
 }
 
-.currency{
+.currency {
     color: #777777;
     font-size: 14px;
     font-weight: 200;
 }
 
-.currency-value, .currency-value-to-convert{
+.currency-value,
+.currency-value-to-convert {
     color: #555555;
     font-size: 20px;
     font-weight: 700;
 }
 
-#logo-moeda1, #logo-moeda2{
+#logo-moeda1,
+#logo-moeda2 {
     width: 50px;
+}
+
+dialog {
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Fundo escuro atrás do modal */
+dialog::backdrop {
+    background-color: rgba(228, 216, 216, 0.6);
+    backdrop-filter: blur(2px);
+    /* Efeito de desfoque opcional */
+}
+
+/* Organização interna */
+.modal-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+button {
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+}
+
+#fechar-modal {
+    background-color: #dc3545;
+    align-self: flex-end;
 }
