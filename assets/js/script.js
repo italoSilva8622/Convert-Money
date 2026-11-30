@@ -1,5 +1,6 @@
 const convertButton = document.querySelector('button')
-const currencySelect = document.querySelector('.currency-select')
+const currencySelect1 = document.querySelector('.currency-select1')
+const currencySelect = document.querySelector('.currency-select2')
 
 function convertValues() {
     const inputCurrencyValue = document.querySelector('.currency-convert').value
@@ -12,7 +13,12 @@ function convertValues() {
     const bitcoinToday = 333371.82
     const libraToday = 7.27
 
-    if (currencySelect == 'dolar') {
+     if(currencySelect.value === currencySelect1.value){
+        alert('ERRO 404! Moedas iguais, Escolha outra moeda!')
+        return
+    }
+
+    if (currencySelect.value == 'dolar') {
         currencyValueConverted.innerHTML = new Intl.NumberFormat('en-US', {
             style: 'currency',
             currency: 'USD'
@@ -20,7 +26,7 @@ function convertValues() {
         logoMoeda2.src = './assets/img/estados-unidos (1) 1.png'
     }
 
-    if (currencySelect == 'euro') {
+    if (currencySelect.value == 'euro') {
         currencyValueConverted.innerHTML = new Intl.NumberFormat('de-DE', {
             style: 'currency',
             currency: 'EUR'
@@ -28,7 +34,7 @@ function convertValues() {
         logoMoeda2.src = './assets/img/Design sem nome 3.png'
     }
 
-    if(currencySelect == 'libra'){
+    if (currencySelect.value == 'libra') {
         currencyValueConverted.innerHTML = new Intl.NumberFormat('en-GB', {
             style: 'currency',
             currency: 'GBP'
@@ -36,7 +42,7 @@ function convertValues() {
         logoMoeda2.src = './assets/img/libra 1.png'
     }
 
-    if(currencySelect == 'bitcoin'){
+    if (currencySelect.value == 'bitcoin') {
         currencyValueConverted.innerHTML = new Intl.NumberFormat('pt-BR', {
             minimumFractionDigits: 2,
             maximumFractionDigits: 8
@@ -44,30 +50,29 @@ function convertValues() {
         logoMoeda2.src = './assets/img/bitcoin 1.png'
     }
 
-    currencyValueToConvert.innerHTML = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(inputCurrencyValue)
-
-
-    
+    currencyValueToConvert.innerHTML = new Intl.NumberFormat('pt-BR', { 
+        style: 'currency', 
+        currency: 'BRL' 
+    }).format(inputCurrencyValue)
 }
 
-function changeCurrynce(){
+function changeCurrynce() {
     const changeName = document.getElementById('change-name')
 
-    if(currencySelect == 'dolar'){
+    if (currencySelect.value == 'dolar') {
         changeName.innerHTML = 'Dólar Americano'
     }
 
-    if(currencySelect == 'euro'){
+    if (currencySelect.value == 'euro') {
         changeName.innerHTML = 'Euro'
     }
 
-    if(currencySelect == 'libra'){
+    if (currencySelect.value == 'libra') {
         changeName.innerHTML = 'Libra'
     }
 
-    if(currencySelect == 'bitcoin'){
+    if (currencySelect.value == 'bitcoin') {
         changeName.innerHTML = 'Bitcoin'
-        logoMoeda2.src = './assets/img/bitcoin 1.png'
     }
 
     convertValues()
