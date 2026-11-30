@@ -1,6 +1,11 @@
-const convertButton = document.querySelector('button')
+const convertButton = document.querySelector('.button-convert')
 const currencySelect1 = document.querySelector('.currency-select1')
 const currencySelect = document.querySelector('.currency-select2')
+
+//Variaveis do modal
+const modal = document.getElementById('meu-modal')
+const btnAbrir = document.getElementById('abrir-modal')
+const btnFechar = document.getElementById('fechar-modal')
 
 function convertValues() {
     const inputCurrencyValue = document.querySelector('.currency-convert').value
@@ -18,7 +23,9 @@ function convertValues() {
     let valorReal = 0
 
     if (currencySelect.value === currencySelect1.value) {
-        alert('ERRO 404! Moedas iguais, Escolha outra moeda!')
+        //Abrir um Modal de aviso
+        modal.showModal()
+        /* alert('ERRO 404! Moedas iguais, Escolha outra moeda!') */
         return
     }
 
@@ -175,6 +182,20 @@ function changeCurrynce() {
 
     convertValues()
 }
+
+btnFechar.addEventListener('click', () => {modal.close()}) //Evento ao clicar no botão para fechar o modal
+//Evento para o fechamento da modal fora da caixa na parte escura
+modal.addEventListener('click', (evento) => {
+  const dimensoes = modal.getBoundingClientRect();
+  if (
+    evento.clientX < dimensoes.left ||
+    evento.clientX > dimensoes.right ||
+    evento.clientY < dimensoes.top ||
+    evento.clientY > dimensoes.bottom
+  ) {
+    modal.close();
+  }
+});
 
 currencySelect1.addEventListener('change', changeCurrynce)
 currencySelect.addEventListener('change', changeCurrynce)
